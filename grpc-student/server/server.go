@@ -13,17 +13,28 @@ type server struct {
 	pb.UnimplementedStudentServiceServer
 }
 
+// Task 2: Add phone in StudentResponse
 func (s *server) GetStudent(ctx context.Context, req *pb.StudentRequest) (*pb.StudentResponse, error) {
-
 	log.Printf("Received request for student ID: %d", req.Id)
-
-	// Mock data
 	return &pb.StudentResponse{
 		Id:    req.Id,
 		Name:  "Alice Johnson",
 		Major: "Computer Science",
 		Email: "alice@university.com",
+		Phone: "081-234-5678", 
 	}, nil
+}
+
+// Task 1: Add ListStudents RPC method to the student.proto
+func (s *server) ListStudents(ctx context.Context, req *pb.Empty) (*pb.StudentListResponse, error) {
+	log.Println("Received request for ListStudents")
+	
+	students := []*pb.StudentResponse{
+		{Id: 101, Name: "Alice Johnson", Major: "Computer Science", Email: "alice@university.com", Phone: "081-234-5678"},
+		{Id: 102, Name: "Bob Smith", Major: "Data Science", Email: "bob@university.com", Phone: "089-876-5432"},
+	}
+
+	return &pb.StudentListResponse{Student: students}, nil
 }
 
 func main() {
@@ -33,7 +44,6 @@ func main() {
 	}
 
 	grpcServer := grpc.NewServer()
-
 	pb.RegisterStudentServiceServer(grpcServer, &server{})
 
 	log.Println("gRPC Server running on port 50051")

@@ -3,8 +3,8 @@
 สร้าง gRPC Service ด้วยภาษา Go โดยมีฟังก์ชัน (RPC methods) `GetStudent` และ `ListStudents`
 
 ## Assignments
-* **Task 1: ฟังก์ชัน `ListStudents`:** เพิ่มเมธอดสำหรับดึงข้อมูลรายชื่อนักศึกษาออกมาเป็นรูปแบบ List
-* **Task 2: เพิ่มฟิลด์ `phone`:** เพิ่มฟิลด์เก็บข้อมูลเบอร์โทรศัพท์ (phone) ใน `StudentResponse` และอัปเดตให้ทั้งฝั่ง Server และ Client รองรับการแสดงผลข้อมูลนี้
+* **Task 1: ฟังก์ชัน `ListStudents`:** เพิ่ม Method สำหรับดึงข้อมูลรายชื่อนักศึกษาออกมาเป็นรูปแบบ List
+* **Task 2: เพิ่ม Field `phone`:** เพิ่ม Field เก็บข้อมูลเบอร์โทรศัพท์ใน `StudentResponse` และอัปเดตให้ทั้งฝั่ง Server และ Client รองรับการแสดงผลข้อมูลนี้
 
 ## โครงสร้างโปรเจกต์
 ```text
@@ -26,7 +26,7 @@ grpc-student-6609650699/
 ## สิ่งที่ต้องติดตั้ง
 - Go
 - Protocol Buffers compiler (protoc)
-- ปลั๊กอิน Go สำหรับ protoc
+- Plugin Go สำหรับ protoc
 ```text
 go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
 go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
